@@ -104,11 +104,22 @@ func _update_display(snap: Dictionary, new_events: Array) -> void:
 	# 排名
 	var ranking: Array = _safe_array(snap.get("排名", []))
 	rank_label.text = "排名: " + " > ".join(ranking)
-	# 金币
-	var coins_parts: Array = []
-	for p in players:
-		coins_parts.append("%s=%d" % [p.get("名字", "?"), p.get("金币", 0)])
-	coins_label.text = "金币: " + " | ".join(coins_parts)
+	# 玩家信息（当前回合高亮 >>，自己标记 [我]，附带牌数）
+	var player_lines: Array = []
+	for i in range(players.size()):
+		var p: Dictionary = players[i]
+		var prefix: String = ""
+		if i == cur_idx:
+			prefix += ">> "
+		if i == GameState.seat_idx:
+			prefix += "[我] "
+		var winner_cards: Array = _safe_array(p.get("冠军牌剩余", []))
+		var loser_cards: Array = _safe_array(p.get("垫底牌剩余", []))
+		var line: String = "%s%s: %d币 | 腿牌%d | 冠军牌%d | 垫底牌%d" % [
+			prefix, p.get("名字", "?"), p.get("金币", 0),
+			p.get("腿部牌数", 0), winner_cards.size(), loser_cards.size()]
+		player_lines.append(line)
+	coins_label.text = "\n".join(player_lines)
 	# 金字塔
 	pyramid_label.text = "金字塔剩余: %d" % snap.get("金字塔剩余", 0)
 	# 腿部下注牌

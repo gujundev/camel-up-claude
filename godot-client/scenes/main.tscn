@@ -95,7 +95,8 @@ text = "排名: -"
 
 [node name="CoinsLabel" type="Label" parent="GamePanel/StatusSection"]
 layout_mode = 2
-text = "金币: -"
+text = "玩家: -"
+autowrap_mode = 2
 
 [node name="PyramidLabel" type="Label" parent="GamePanel/StatusSection"]
 layout_mode = 2
