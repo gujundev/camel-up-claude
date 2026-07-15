@@ -1,0 +1,39 @@
+extends Node
+
+signal state_updated
+signal lobby_updated
+signal error_received(msg: String)
+
+var snapshot: Dictionary = {}
+var events: Array = []
+var token: String = ""
+var seat_idx: int = -1
+var player_list: Array = []
+
+func _ready() -> void:
+	WsClient.message_received.connect(_on_message)
+
+func _on_message(msg: Dictionary) -> void:
+	var msg_type: String = msg.get("type", "")
+	match msg_type:
+		"快照":
+			snapshot = msg.get("快照", {})
+			events = msg.get("事件", [])
+			print("[状态] 阶段=", snapshot.get("阶段", "?"),
+				" 腿=", snapshot.get("腿", 0),
+				" 当前玩家=", snapshot.get("当前玩家", -1),
+				" 金字塔剩余=", snapshot.get("金字塔剩余", 0))
+			state_updated.emit()
+		"大厅":
+			player_list = msg.get("玩家列表", [])
+			print("[大厅] 玩家: ", player_list)
+			lobby_updated.emit()
+		"token":
+			token = msg.get("错误", "")
+			print("[Token] ", token)
+		"错误":
+			var err_msg: String = msg.get("错误", "未知错误")
+			print("[错误] ", err_msg)
+			error_received.emit(err_msg)
+		_:
+			print("[未知消息] ", msg)
