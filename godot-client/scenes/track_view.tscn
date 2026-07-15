@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/track_view.gd" id="1"]
+
+[node name="TrackView" type="Control"]
+custom_minimum_size = Vector2(900, 210)
+layout_mode = 2
+size_flags_vertical = 0
+script = ExtResource("1")
