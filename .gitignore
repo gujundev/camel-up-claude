@@ -1,0 +1,5 @@
+/godot-client/.godot/
+/godot-client/export/
+/server/bin/
+*.log
+.DS_Store
