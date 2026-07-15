@@ -37,6 +37,21 @@ type s2cWire struct {
 	Players []string     `json:"玩家列表,omitempty"`
 }
 
+// NewSnapshotMsg 构造快照消息（供包外访问未导出的中文字段）。
+func NewSnapshotMsg(snap *Snapshot, events []game.Event) S2CMsg {
+	return S2CMsg{Type: S2CSnapshot, 快照: snap, 事件: events}
+}
+
+// NewLobbyMsg 构造大厅消息。
+func NewLobbyMsg(players []string) S2CMsg {
+	return S2CMsg{Type: S2CLobby, 玩家列表: players}
+}
+
+// NewErrorMsg 构造错误消息。
+func NewErrorMsg(errMsg string) S2CMsg {
+	return S2CMsg{Type: S2CError, 错误: errMsg}
+}
+
 // Marshal 序列化为 JSON。
 func (m S2CMsg) Marshal() ([]byte, error) {
 	return json.Marshal(s2cWire{

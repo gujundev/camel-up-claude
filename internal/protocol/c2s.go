@@ -38,6 +38,18 @@ type c2sWire struct {
 	Tile  string `json:"板块类型,omitempty"`
 }
 
+// Nick 返回昵称字段（供包外访问未导出的中文字段）。
+func (m C2SMsg) Nick() string { return m.昵称 }
+
+// Color 返回颜色字段。
+func (m C2SMsg) Color() string { return m.颜色 }
+
+// Position 返回位置字段。
+func (m C2SMsg) Position() int { return m.位置 }
+
+// TileType 返回板块类型字段。
+func (m C2SMsg) TileType() string { return m.板块类型 }
+
 // ParseC2S 解析客户端 JSON 消息。
 func ParseC2S(data []byte) (C2SMsg, error) {
 	var w c2sWire
