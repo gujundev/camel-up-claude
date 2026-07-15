@@ -65,7 +65,14 @@ func moveDesc(c Color, from, to int, group []Color) string {
 		s += itoa(to) + "格"
 	}
 	if len(group) > 1 {
-		s += "（携带 " + itoa(len(group)-1) + " 只）"
+		carried := ""
+		for i := 1; i < len(group); i++ {
+			if i > 1 {
+				carried += "/"
+			}
+			carried += ColorName[group[i]]
+		}
+		s += "（携带" + carried + "）"
 	}
 	return s
 }

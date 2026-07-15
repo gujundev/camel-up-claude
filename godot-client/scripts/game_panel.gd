@@ -86,6 +86,20 @@ func _refresh() -> void:
 	for lb in leg_bets:
 		leg_parts.append("%s(剩%d,顶%d)" % [lb.get("颜色", "?"), lb.get("剩余", 0), lb.get("顶牌面值", 0)])
 	leg_bets_label.text = "腿部牌: " + " ".join(leg_parts)
+	# 赛道详情
+	var track: Array = snap.get("赛道", [])
+	var track_parts: Array = []
+	for space in track:
+		var camels: Array = space.get("骆驼", [])
+		track_parts.append("第%d格[%s]" % [space.get("格号", 0), "/".join(camels)])
+	var finish: Array = snap.get("终点", [])
+	var track_text: String = "赛道: " + " | ".join(track_parts)
+	if finish.size() > 0:
+		track_text += " | 终点[" + "/".join(finish) + "]"
+	_append_log("--- 局面 ---")
+	_append_log(track_text)
+	_append_log("排名: " + " > ".join(ranking))
+	_append_log("")
 	# 事件日志
 	var new_events: Array = GameState.events
 	for ev in new_events:

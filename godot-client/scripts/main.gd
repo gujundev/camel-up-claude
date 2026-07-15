@@ -28,7 +28,10 @@ func _on_connect() -> void:
 	WsClient.connect_to_server(url)
 	# 等连接成功后发加入
 	await WsClient.connected
-	WsClient.send_msg({"type": "加入房间", "昵称": nick})
+	var join_msg: Dictionary = {"type": "加入房间", "昵称": nick}
+	if GameState.token != "":
+		join_msg["token"] = GameState.token
+	WsClient.send_msg(join_msg)
 
 func _on_ws_connected() -> void:
 	pass
