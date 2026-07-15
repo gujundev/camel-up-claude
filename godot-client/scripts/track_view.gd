@@ -130,24 +130,26 @@ func _add_camel(container: VBoxContainer, color_name: String) -> void:
 func is_animating() -> bool:
 	return _animating
 
-# 移动反馈：在给定格位上闪烁一次（放大+变色再恢复），用于提示"这一格发生了移动"。
+# 移动反馈：在移动骆驼当前所在格位上闪烁一次（放大再恢复），用于提示"这些骆驼即将移动"。
+# 调用时机在 refresh() 之前，此时视图仍显示旧快照，被移动的骆驼还停留在 from_space，
+# 因此在源格闪烁；闪烁结束后由调用方触发 refresh() 把骆驼放到新位置。
 # 采用 flash 而非跨容器 Tween，避免节点重新挂靠带来的复杂性和潜在崩溃。
 func animate_move(from_space: int, to_space: int, camel_names: Array) -> void:
 	_animating = true
-	var to_idx: int
-	if to_space > 16 or to_space < 1:
-		to_idx = 16  # 终点
+	var from_idx: int
+	if from_space > 16 or from_space < 1:
+		from_idx = 16  # 终点（理论上骆驼不会从终点出发，兜底处理）
 	else:
-		to_idx = to_space - 1
+		from_idx = from_space - 1
 
-	if to_idx < 0 or to_idx >= _spaces.size():
+	if from_idx < 0 or from_idx >= _spaces.size():
 		_animating = false
 		animation_finished.emit()
 		return
 
-	var to_container: VBoxContainer = _spaces[to_idx]
+	var from_container: VBoxContainer = _spaces[from_idx]
 	var flashed: Array = []
-	for child in to_container.get_children():
+	for child in from_container.get_children():
 		if child.get_child_count() > 0:
 			var lbl = child.get_child(0)
 			if lbl is Label and lbl.text in camel_names:

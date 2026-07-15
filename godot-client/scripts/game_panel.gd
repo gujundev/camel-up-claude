@@ -63,6 +63,36 @@ func _refresh() -> void:
 	var snap: Dictionary = GameState.snapshot
 	if snap.is_empty():
 		return
+	var new_events: Array = _safe_array(GameState.events)
+
+	# 播放移动事件的视觉反馈（在赛道视图仍显示旧局面时，于源格闪烁被移动的骆驼）
+	var has_move: bool = false
+	for ev in new_events:
+		if ev.get("类型", "") == "移动":
+			has_move = true
+			break
+	if has_move:
+		_set_actions_disabled(true)
+		for ev in new_events:
+			if ev.get("类型", "") == "移动":
+				var data: Dictionary = ev.get("数据", {})
+				var from: int = data.get("从", 0)
+				var to: int = data.get("到", 0)
+				var carried: Array = _safe_array(data.get("携带", []))
+				if from > 0 and to > 0:
+					track_view.animate_move(from, to, carried)
+					await track_view.animation_finished
+
+	_update_display(snap, new_events)
+
+func _set_actions_disabled(disabled: bool) -> void:
+	roll_btn.disabled = disabled
+	leg_bet_btn.disabled = disabled
+	winner_btn.disabled = disabled
+	loser_btn.disabled = disabled
+	place_tile_btn.disabled = disabled
+
+func _update_display(snap: Dictionary, new_events: Array) -> void:
 	# 阶段行
 	var cur_idx: int = snap.get("当前玩家", 0)
 	var players: Array = _safe_array(snap.get("玩家", []))
@@ -102,7 +132,6 @@ func _refresh() -> void:
 	_append_log("排名: " + " > ".join(ranking))
 	_append_log("")
 	# 事件日志
-	var new_events: Array = _safe_array(GameState.events)
 	for ev in new_events:
 		_append_log(ev.get("描述", str(ev)))
 	# 赛道视觉
