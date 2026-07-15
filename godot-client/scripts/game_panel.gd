@@ -64,14 +64,14 @@ func _refresh() -> void:
 		return
 	# 阶段行
 	var cur_idx: int = snap.get("当前玩家", 0)
-	var players: Array = snap.get("玩家", [])
+	var players: Array = _safe_array(snap.get("玩家", []))
 	var cur_name: String = ""
 	if cur_idx < players.size():
 		cur_name = players[cur_idx].get("名字", "?")
 	phase_label.text = "阶段: %s | 第%d腿 | 当前: %s" % [
 		snap.get("阶段", "?"), snap.get("腿", 0) + 1, cur_name]
 	# 排名
-	var ranking: Array = snap.get("排名", [])
+	var ranking: Array = _safe_array(snap.get("排名", []))
 	rank_label.text = "排名: " + " > ".join(ranking)
 	# 金币
 	var coins_parts: Array = []
@@ -82,17 +82,17 @@ func _refresh() -> void:
 	pyramid_label.text = "金字塔剩余: %d" % snap.get("金字塔剩余", 0)
 	# 腿部下注牌
 	var leg_parts: Array = []
-	var leg_bets: Array = snap.get("腿部下注牌", [])
+	var leg_bets: Array = _safe_array(snap.get("腿部下注牌", []))
 	for lb in leg_bets:
 		leg_parts.append("%s(剩%d,顶%d)" % [lb.get("颜色", "?"), lb.get("剩余", 0), lb.get("顶牌面值", 0)])
 	leg_bets_label.text = "腿部牌: " + " ".join(leg_parts)
 	# 赛道详情
-	var track: Array = snap.get("赛道", [])
+	var track: Array = _safe_array(snap.get("赛道", []))
 	var track_parts: Array = []
 	for space in track:
-		var camels: Array = space.get("骆驼", [])
+		var camels: Array = _safe_array(space.get("骆驼", []))
 		track_parts.append("第%d格[%s]" % [space.get("格号", 0), "/".join(camels)])
-	var finish: Array = snap.get("终点", [])
+	var finish: Array = _safe_array(snap.get("终点", []))
 	var track_text: String = "赛道: " + " | ".join(track_parts)
 	if finish.size() > 0:
 		track_text += " | 终点[" + "/".join(finish) + "]"
@@ -101,7 +101,7 @@ func _refresh() -> void:
 	_append_log("排名: " + " > ".join(ranking))
 	_append_log("")
 	# 事件日志
-	var new_events: Array = GameState.events
+	var new_events: Array = _safe_array(GameState.events)
 	for ev in new_events:
 		_append_log(ev.get("描述", str(ev)))
 	# 按钮状态
@@ -115,6 +115,11 @@ func _refresh() -> void:
 
 func _on_error(msg: String) -> void:
 	_append_log("[错误] " + msg)
+
+func _safe_array(val) -> Array:
+	if val == null:
+		return []
+	return val
 
 func _append_log(text: String) -> void:
 	event_log.append_text(text + "\n")

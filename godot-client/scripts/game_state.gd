@@ -18,15 +18,18 @@ func _on_message(msg: Dictionary) -> void:
 	var msg_type: String = msg.get("type", "")
 	match msg_type:
 		"快照":
-			snapshot = msg.get("快照", {})
-			events = msg.get("事件", [])
+			var snap_val = msg.get("快照", {})
+			snapshot = snap_val if snap_val != null else {}
+			var ev_val = msg.get("事件", [])
+			events = ev_val if ev_val != null else []
 			print("[状态] 阶段=", snapshot.get("阶段", "?"),
 				" 腿=", snapshot.get("腿", 0),
 				" 当前玩家=", snapshot.get("当前玩家", -1),
 				" 金字塔剩余=", snapshot.get("金字塔剩余", 0))
 			state_updated.emit()
 		"大厅":
-			player_list = msg.get("玩家列表", [])
+			var pl_val = msg.get("玩家列表", [])
+			player_list = pl_val if pl_val != null else []
 			print("[大厅] 玩家: ", player_list)
 			for i in range(player_list.size()):
 				if player_list[i] == my_name:
