@@ -24,6 +24,7 @@ func _on_connect() -> void:
 	if nick.is_empty():
 		name_input.placeholder_text = "请输入昵称！"
 		return
+	GameState.my_name = nick
 	WsClient.connect_to_server(url)
 	# 等连接成功后发加入
 	await WsClient.connected

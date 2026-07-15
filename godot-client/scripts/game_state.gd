@@ -9,6 +9,7 @@ var events: Array = []
 var token: String = ""
 var seat_idx: int = -1
 var player_list: Array = []
+var my_name: String = ""
 
 func _ready() -> void:
 	WsClient.message_received.connect(_on_message)
@@ -27,6 +28,10 @@ func _on_message(msg: Dictionary) -> void:
 		"大厅":
 			player_list = msg.get("玩家列表", [])
 			print("[大厅] 玩家: ", player_list)
+			for i in range(player_list.size()):
+				if player_list[i] == my_name:
+					seat_idx = i
+					break
 			lobby_updated.emit()
 		"token":
 			token = msg.get("错误", "")

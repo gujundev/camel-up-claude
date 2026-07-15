@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/game_panel.gd" id="2"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -75,3 +76,71 @@ offset_left = 10.0
 offset_top = 10.0
 offset_right = -10.0
 offset_bottom = -10.0
+script = ExtResource("2")
+
+[node name="StatusSection" type="VBoxContainer" parent="GamePanel"]
+layout_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="GamePanel/StatusSection"]
+layout_mode = 2
+text = "阶段: -"
+
+[node name="RankLabel" type="Label" parent="GamePanel/StatusSection"]
+layout_mode = 2
+text = "排名: -"
+
+[node name="CoinsLabel" type="Label" parent="GamePanel/StatusSection"]
+layout_mode = 2
+text = "金币: -"
+
+[node name="PyramidLabel" type="Label" parent="GamePanel/StatusSection"]
+layout_mode = 2
+text = "金字塔剩余: -"
+
+[node name="LegBetsLabel" type="Label" parent="GamePanel/StatusSection"]
+layout_mode = 2
+text = "腿部牌: -"
+
+[node name="HSeparator" type="HSeparator" parent="GamePanel"]
+layout_mode = 2
+
+[node name="ActionSection" type="HFlowContainer" parent="GamePanel"]
+layout_mode = 2
+
+[node name="RollBtn" type="Button" parent="GamePanel/ActionSection"]
+layout_mode = 2
+text = "掷骰子"
+
+[node name="ColorOption" type="OptionButton" parent="GamePanel/ActionSection"]
+layout_mode = 2
+
+[node name="LegBetBtn" type="Button" parent="GamePanel/ActionSection"]
+layout_mode = 2
+text = "腿部下注"
+
+[node name="WinnerBtn" type="Button" parent="GamePanel/ActionSection"]
+layout_mode = 2
+text = "冠军下注"
+
+[node name="LoserBtn" type="Button" parent="GamePanel/ActionSection"]
+layout_mode = 2
+text = "垫底下注"
+
+[node name="TilePosInput" type="SpinBox" parent="GamePanel/ActionSection"]
+layout_mode = 2
+
+[node name="TileTypeOption" type="OptionButton" parent="GamePanel/ActionSection"]
+layout_mode = 2
+
+[node name="PlaceTileBtn" type="Button" parent="GamePanel/ActionSection"]
+layout_mode = 2
+text = "放置板块"
+
+[node name="HSeparator2" type="HSeparator" parent="GamePanel"]
+layout_mode = 2
+
+[node name="EventLog" type="RichTextLabel" parent="GamePanel"]
+layout_mode = 2
+size_flags_vertical = 3
+scroll_following = true
+text = ""
