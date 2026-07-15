@@ -96,7 +96,6 @@ func (r *Room) Disconnect(seatIdx int) {
 		r.seats[seatIdx].Online = false
 		slog.Info("玩家断线", "玩家", r.seats[seatIdx].Name, "席位", seatIdx)
 	}
-	r.resetAutopilotLocked()
 }
 
 // StartGame 房主开始对局。
@@ -260,7 +259,7 @@ func (r *Room) resetAutopilotLocked() {
 func (r *Room) autopilot(seatIdx int) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if r.game != nil && r.game.Phase == game.PhasePlaying && r.game.Current == seatIdx {
+	if r.game != nil && r.game.Phase == game.PhasePlaying && r.game.Current == seatIdx && !r.seats[seatIdx].Online {
 		r.doAutopilot(seatIdx)
 	}
 }
