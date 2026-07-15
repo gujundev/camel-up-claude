@@ -17,6 +17,7 @@ extends VBoxContainer
 @onready var event_log: RichTextLabel = $EventLog
 
 var _colors: Array = ["红", "黄", "绿", "蓝", "紫"]
+var _game_over_shown: bool = false
 
 func _ready() -> void:
 	# 颜色选项
@@ -155,6 +156,22 @@ func _update_display(snap: Dictionary, new_events: Array) -> void:
 	winner_btn.disabled = not (is_my_turn and playing)
 	loser_btn.disabled = not (is_my_turn and playing)
 	place_tile_btn.disabled = not (is_my_turn and playing)
+
+	# 游戏结束
+	if snap.get("阶段", "") == "已结束":
+		_set_actions_disabled(true)
+		if not _game_over_shown:
+			_game_over_shown = true
+			# 按金币排序显示最终排名
+			var sorted_players: Array = players.duplicate()
+			sorted_players.sort_custom(func(a, b): return a.get("金币", 0) > b.get("金币", 0))
+			_append_log("")
+			_append_log("========== 游戏结束 ==========")
+			for i in range(sorted_players.size()):
+				var p: Dictionary = sorted_players[i]
+				_append_log("第%d名: %s — %d 金币" % [i + 1, p.get("名字", "?"), p.get("金币", 0)])
+			_append_log("==============================")
+		phase_label.text = "游戏结束！"
 
 func _on_error(msg: String) -> void:
 	_append_log("[错误] " + msg)
