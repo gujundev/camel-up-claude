@@ -1,5 +1,6 @@
 extends VBoxContainer
 
+@onready var track_view = $TrackView
 @onready var phase_label: Label = $StatusSection/PhaseLabel
 @onready var rank_label: Label = $StatusSection/RankLabel
 @onready var coins_label: Label = $StatusSection/CoinsLabel
@@ -104,6 +105,8 @@ func _refresh() -> void:
 	var new_events: Array = _safe_array(GameState.events)
 	for ev in new_events:
 		_append_log(ev.get("描述", str(ev)))
+	# 赛道视觉
+	track_view.refresh(snap)
 	# 按钮状态
 	var is_my_turn: bool = (cur_idx == GameState.seat_idx)
 	var playing: bool = (snap.get("阶段", "") == "进行中")
